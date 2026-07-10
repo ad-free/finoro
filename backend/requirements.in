@@ -1,0 +1,52 @@
+# Core web framework
+fastapi>=0.115
+uvicorn[standard]>=0.32
+
+# Database
+sqlalchemy[asyncio]>=2.0
+asyncpg>=0.30
+alembic>=1.14
+
+# Pydantic
+pydantic>=2.10
+pydantic-settings>=2.6
+
+# Auth
+python-jose[cryptography]>=3.3
+passlib[bcrypt]>=1.7
+
+# Background tasks
+arq>=0.26
+
+# Redis
+redis[hiredis]>=5.2
+
+# Rate limiting
+fastapi-limiter>=0.1
+
+# PDF/OCR
+pymupdf>=1.24
+pytesseract>=0.3
+pdf2image>=1.17
+Pillow>=11
+
+# Report generation
+weasyprint>=63
+
+# CORS
+# (built into FastAPI)
+
+# Validation
+email-validator>=2.2
+
+# Logging
+structlog>=24
+
+# Dev dependencies
+pytest>=8
+pytest-asyncio>=0.24
+httpx>=0.27
+coverage>=7
+ruff>=0.7
+mypy>=1.13
+pre-commit>=4.0
