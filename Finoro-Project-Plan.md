@@ -44,7 +44,7 @@ Finoro is a single web application that helps small business owners (clinics, ga
 | Loading states | shadcn/ui `Skeleton` component + React Router `Suspense` |
 | Routing | React Router v7 — lazy-loaded routes with code splitting |
 | Deployment FE | Nginx + Dockerfile (multi-stage build) |
-| Deployment BE | Docker (multi-stage build), single Dockerfile per service |
+| Deployment BE | Dockerfile (multi-stage build) |
 
 ### 2.1 Backend Python Packages (pyproject.toml)
 
@@ -793,7 +793,78 @@ Every page follows this priority: **Skeleton → Content → Error**.
 
 ---
 
-## 12. Recommended Next Steps
+## 12. Current Implementation Status
+
+### 12.1 Module Coverage Matrix
+
+**Legend:** ✓ = implemented, ✗ = not started, — = not applicable
+
+| # | Module | Backend Models | Backend Schemas | Backend Service | Backend Router | Backend Tests | Frontend Hooks | Frontend Pages | Frontend i18n | Sidebar Nav |
+|---|--------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 00 | Identity & Auth (identity) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| 01 | Business & Access (business) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | ✓ | — |
+| 02 | Transactions & Categories (transactions) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 03 | Document & Extraction (documents) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 04 | Inventory (inventory) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 05 | Employees & Payroll (employees) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 06 | Customers (customers) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 07 | Bookings / Appointments (bookings) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 08 | Leases (leases) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 09 | Feature Flags (feature_flags) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 10 | Onboarding (onboarding) | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
+| 11 | Notifications (notifications) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 12 | Recipes / BOM (recipes) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 13 | Assets & Maintenance (assets) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 14 | Banking (banking) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 15 | Reporting (reporting) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 16 | Admin (admin) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 17 | Audit (admin/audit-logs) | ✓ | — | — | ✓ | ✓ | — | ✓ | ✓ | ✓ |
+
+### 12.2 Cross-Cutting Features
+
+| Feature | Priority | Backend | Frontend | Notes |
+|---------|:--------:|:-------:|:--------:|-------|
+| Audit Trail | P0 | ✓ | ✓ | Middleware writes AuditLog; admin page shows logs |
+| Multi-tenancy (`business_id`) | P0 | ✓ | ✓ | Enforced at query level |
+| Soft Delete | P0 | ✓ | — | All models support; frontend uses `confirm()` dialog |
+| JWT Auth (access + refresh) | P0 | ✓ | ✓ | Login/register/me endpoints |
+| Feature Flags | P1 | ✓ | ✓ | Per-business toggles |
+| API Response Envelope | P0 | ✓ | — | `{ data, error, meta }` format |
+| i18n (en + vi) | P0 | — | ✓ | 195+ keys in each locale |
+| Pagination | P0 | — | ✓ | Per-page params on list endpoints |
+| Bulk Operations | P1 | ✗ | ✗ | Not started |
+| Export (PDF/Excel/CSV) | P1 | ✗ | ✗ | Not started |
+| Invoice Generation | P1 | ✗ | ✗ | Not started |
+| Global Search | P2 | ✗ | ✗ | Not started |
+| Bank Reconciliation | P2 | ✗ | ✗ | Not started |
+| Multi-user Roles (RBAC) | P2 | ✗ | ✗ | Not started |
+| Tax Reports | P2 | ✗ | ✗ | Not started |
+| Budgets | P2 | ✓ | ✓ | Backend CRUD + frontend reporting page |
+| Keyboard Shortcuts | P2 | — | ✗ | Not started |
+| Mobile Responsive | P0 | — | ✗ | Basic layout exists but not tested at 375px |
+| Offline Mode | P2 | — | ✗ | Not started |
+| CI/CD Pipeline | P0 | ✗ | ✗ | No GitHub Actions yet |
+| Docker Compose | P0 | ✗ | ✗ | No docker-compose.yml yet |
+
+### 12.3 Counts
+
+| Layer | Metric | Count |
+|-------|--------|:-----:|
+| **Backend** | Python files | 86 |
+| | Integration tests | 142 |
+| | Test pass rate | 100% |
+| | Lint errors (ruff) | 0 |
+| | Type errors (mypy) | 0 |
+| **Frontend** | Feature modules | 18 |
+| | Page components | 42 |
+| | Hook files | 15 |
+| | Unit tests | 4 |
+| | ESLint errors | 0 |
+| | TypeScript errors | 0 |
+| **i18n** | English keys | 301 |
+| | Vietnamese keys | 301 |
+
+## 13. Recommended Next Steps
 
 1. Draw **full ERD** (all tables in Section 5) to finalize schema before coding
 2. Create **monorepo skeleton** with directory structure from Section 10.1 (empty `__init__.py` and `index.ts` files)

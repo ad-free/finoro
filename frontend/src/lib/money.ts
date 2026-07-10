@@ -8,7 +8,8 @@ export function fromDisplay(amount: number): number {
   return Math.round(amount * VND_SCALE)
 }
 
-export function formatVND(amount: number, locale: "vi" | "en" = "vi"): string {
+export function formatVND(amount: number | null | undefined, locale: "vi" | "en" = "vi"): string {
+  if (amount == null) return ""
   const value = toDisplay(amount)
   if (locale === "vi") {
     return `${value.toLocaleString("vi-VN")}₫`

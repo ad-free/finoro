@@ -18,7 +18,7 @@ class Notification(Base, BaseModelMixin):
     body: Mapped[str] = mapped_column(Text, nullable=False)
     data: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     is_read: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
-    read_at: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    read_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
 
 
 class NotificationChannel(Base, BaseModelMixin):

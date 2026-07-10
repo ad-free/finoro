@@ -33,14 +33,6 @@ class Business(Base, BaseModelMixin):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
 
-class BusinessMember(Base, BaseModelMixin):
-    __tablename__ = "business_member"
-
-    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
-    role: Mapped[str] = mapped_column(String(50), nullable=False)
-    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
-
-
 class BusinessSetting(Base, BaseModelMixin):
     __tablename__ = "business_setting"
 

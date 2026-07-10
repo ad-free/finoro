@@ -16,7 +16,7 @@ class OnboardingProgress(Base, BaseModelMixin):
     step: Mapped[str] = mapped_column(String(50), nullable=False)
     status: Mapped[str] = mapped_column(String(20), default="pending", nullable=False)
     data: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
-    completed_at: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    completed_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
 
 
 class BusinessOnboarding(Base, BaseModelMixin):
@@ -25,4 +25,4 @@ class BusinessOnboarding(Base, BaseModelMixin):
     current_step: Mapped[str] = mapped_column(String(50), nullable=False)
     steps_completed: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     is_completed: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
-    completed_at: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    completed_at: Mapped[str | None] = mapped_column(String(40), nullable=True)

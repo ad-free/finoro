@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from datetime import date
 
 from sqlalchemy import Boolean, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID
@@ -19,7 +20,7 @@ class Employee(Base, BaseModelMixin):
     salary_type: Mapped[str | None] = mapped_column(String(20), nullable=True)  # monthly, hourly, per_shift
     tax_id: Mapped[str | None] = mapped_column(String(50), nullable=True)
     bank_account: Mapped[str | None] = mapped_column(String(100), nullable=True)
-    joined_at: Mapped[str] = mapped_column(String(20), nullable=False)
+    joined_at: Mapped[str] = mapped_column(String(20), default=date.today().isoformat, nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
 

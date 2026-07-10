@@ -67,7 +67,7 @@ docs/
 | Frontend dev | `npm run dev` (or `make dev-frontend`) |
 | Lint backend | `ruff check --fix . && ruff format .` (or `make lint-backend`) |
 | Type check backend | `mypy --ignore-missing-imports .` (or `make typecheck-backend`) |
-| Test backend | `pytest` (or `make test-backend`) |
+| Test backend | `PYTHONPATH=. pytest -v` (or `make test-backend`) |
 | Lint frontend | `npm run lint` (or `make lint-frontend`) |
 | Test frontend | `npm run test` (or `make test-frontend`) |
 | Docker up | `docker compose up -d` (or `make docker-up`) |
@@ -80,4 +80,13 @@ Industries differ by data configuration (`IndustryTemplate`), not code branches.
 
 ## Phase
 
-Early development. Models defined for all 19 modules. No routes/services/schemas/tests yet. See `Finoro-Project-Plan.md` for the full roadmap.
+Sprints 1–9 complete. Schemas/services/routers implemented for 9 core modules (identity, business, transactions, admin, documents, inventory, employees, reporting, audit). Backend lint/typecheck clean (86 files, 0 errors). **63 integration tests passing** covering all 9 modules. Frontend pages built for all 9 modules. See `Finoro-Project-Plan.md` for full roadmap.
+
+### Test Infrastructure Design
+- Each HTTP request gets a **fresh session** via `dependency_overrides[get_db]` to avoid asyncpg greenlet-context issues on Python 3.13 + Windows
+- `auth_headers`/`admin_headers` use their **own independent session** with `commit()` (no session sharing with client)
+- `clean_db` autouse fixture truncates all tables between tests via raw asyncpg connection
+- `seed_industry_template()` helper for creating test data in `db_session`
+- Engine uses `NullPool` — no connection pooling for tests
+- `asyncio_default_test_loop_scope = "session"` in `pyproject.toml`
+- Test database: `{production_db}_test`

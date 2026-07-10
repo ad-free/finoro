@@ -1,7 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import sys
 from logging.config import fileConfig
+from pathlib import Path
+
+# Add backend/ to sys.path so app module is importable
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
